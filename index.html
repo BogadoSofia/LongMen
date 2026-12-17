@@ -91,6 +91,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .mem{font-size:14px;color:var(--soft);margin-top:4px}
 .nameset{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .nameset input{flex:1 1 120px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}
+/* Cuentos */
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.st-h{font-size:17px;margin:20px 0 8px;color:var(--soft)}
+.st-head{display:flex;align-items:center;gap:12px;margin:16px 0 10px}.st-head small{display:block;color:var(--soft);font-size:13px}.st-head b{font-size:18px}
+.st-text{margin-top:10px;display:grid;gap:12px}
+.st-line{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:4px 6px;margin:0 -6px;transition:background .2s}
+.st-line.now{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.st-snd{flex:none;border:0;background:none;font-size:16px;min-width:36px;min-height:36px;opacity:.7}
+.st-zh{font-size:21px;line-height:1.55}.st-who{color:var(--soft);font-size:17px}
+.st-py{color:var(--red);font-size:14px;font-weight:600}.nopy .st-py{display:none}
+.w.nw,.nwkey{background:color-mix(in srgb,#e8c44a 42%,transparent);border-radius:4px}
+.nwkey{padding:0 4px;color:var(--ink)}
+.wp-add,#wpAdd:disabled{opacity:.7}
+.setbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;min-width:40px;min-height:36px;font-size:16px}
 </style>
 </head>
 <body>
@@ -105,7 +121,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 </style>
 <header class="top">
  <div class="brand"><b class="hz">龙门</b><span>Lóngmén</span></div>
- <div class="stats"><div class="pill" title="Racha de días">🔥 <span id="stStreak">0</span></div><div class="pill" title="Puntos">⭐ <span id="stXp">0</span></div></div>
+ <div class="stats"><div class="pill" title="Racha de días">🔥 <span id="stStreak">0</span></div><div class="pill" title="Puntos">⭐ <span id="stXp">0</span></div><button class="setbtn" id="setBtn" aria-label="Ajustes">⚙️</button></div>
 </header>
 
 <style>
@@ -201,11 +217,6 @@ h2{font-size:20px;margin:24px 0 10px}
  <div class="btns"><button class="btn alt" id="talkNew">Nueva conversación</button></div>
 </section>
 
-<section class="view" id="v-en">
- <h1>English</h1>
- <p class="sub">Vocabulario de universidad e ingeniería, para tu nivel avanzado.</p>
- <div class="path" id="enPath"></div>
-</section>
 
 <style>
 .seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:16px;text-align:center}
@@ -217,13 +228,6 @@ h2{font-size:20px;margin:24px 0 10px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 </style>
-<section class="view" id="v-seals">
- <h1>Tus sellos <span class="hz">印章</span></h1>
- <p class="sub">Cada lección completada estampa un sello nuevo en tu cuaderno.</p>
- <div class="card"><div class="seals" id="sealGrid"></div></div>
- <div class="card" style="margin-top:14px"><b>Idioma de las palabras</b><p class="sub" style="margin:4px 0 10px">En qué idioma ves los significados y traducciones. Las explicaciones se pueden cambiar en cada “Anotá esto”.</p><div class="btns" style="justify-content:flex-start;margin:0"><button class="btn alt" id="lgEn">English</button><button class="btn alt" id="lgEs">Español</button></div></div>
- <div class="card" style="margin-top:14px"><b>Palabras que ya conocías</b><p class="sub" style="margin:4px 0 0">Cuando una palabra te suene de antes, tócala en una lección y marca “Ya la conozco”. Va directo a repaso largo.</p></div>
-</section>
 <section class="view" id="v-calls">
  <h1>Llamadas</h1>
  <p class="sub">Al terminar ciertas lecciones te llama alguien. Respondé en chino con el micrófono.</p>
@@ -231,15 +235,16 @@ h2{font-size:20px;margin:24px 0 10px}
  <div class="card" style="margin-top:14px"><b>Tu nombre en chino</b><p class="sub" style="margin:4px 0 0">Así te llaman los personajes. Podés cambiarlo cuando quieras.</p><div class="nameset"><input id="nmHz" class="hz" aria-label="Nombre en caracteres" maxlength="4"><input id="nmPy" aria-label="Nombre en pinyin"><button class="btn" id="nmSave">Guardar</button></div></div>
 </section>
 <section class="view" id="v-call"><div id="callBox"></div></section>
+<section class="view" id="v-stories"><h1>Cuentos</h1><p class="sub">Se desbloquean al terminar cada lección. Leé, escuchá y respondé las preguntas.</p><div id="storyList"></div></section>
+<section class="view" id="v-story"><div id="storyBox"></div></section>
 </main>
 
 <nav class="tabs" aria-label="Secciones">
  <button class="tab on" data-v="home"><b>路</b>Camino</button>
  <button class="tab" data-v="review"><b>复</b>Repaso</button>
+ <button class="tab" data-v="stories"><b>书</b>Cuentos</button>
  <button class="tab" data-v="calls"><b>话</b>Llamadas</button>
  <button class="tab" data-v="talk"><b>聊</b>Conversar</button>
- <button class="tab" data-v="en"><b>A</b>English</button>
- <button class="tab" data-v="seals"><b>印</b>Sellos</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -495,7 +500,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800)}
 function paintStats(){$("stStreak").textContent=S.streak;$("stXp").textContent=S.xp}
-function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));($("v-lesson").classList.contains("on")||$("v-call").classList.contains("on"))?document.querySelector(".tabs").style.display="none":document.querySelector(".tabs").style.display="";window.scrollTo(0,0);if(v!=="call"&&typeof CC!=="undefined"&&CC)endCallState();if(v==="calls")paintCalls();if(v==="home")paintHome();if(v==="review")paintReview();if(v==="en")paintEn();if(v==="seals")paintSeals();if(v==="talk"&&!chatLog.length)startTalk()}
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));($("v-lesson").classList.contains("on")||$("v-call").classList.contains("on")||$("v-story").classList.contains("on"))?document.querySelector(".tabs").style.display="none":document.querySelector(".tabs").style.display="";window.scrollTo(0,0);if(v!=="call"&&typeof CC!=="undefined"&&CC)endCallState();if(v!=="story"&&typeof readAll!=="undefined")stopRead();if(v==="calls")paintCalls();if(v==="stories")paintStories();if(v==="home")paintHome();if(v==="review")paintReview();if(v==="en")paintEn();if(v==="seals")paintSeals();if(v==="talk"&&!chatLog.length)startTalk()}
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>show(t.dataset.v)));
 $("lessonX").addEventListener("click",()=>show(curLang==="en"?"en":"home"));
 
@@ -517,7 +522,7 @@ const ck=(w,lang)=>lang+":"+w[0];
 function addDate(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function grade(key,ok){const c=S.cards[key]||{box:0};c.box=ok?Math.min(5,c.box+1):1;c.due=addDate(GAPS[c.box]);S.cards[key]=c}
 function known(key){S.cards[key]={box:5,due:addDate(16)};save();toast("Marcada como conocida ✓")}
-function allWords(){const out=[];LESSONS.forEach(l=>(l.words||[]).forEach(w=>out.push({w,lang:"zh"})));EN.forEach(l=>l.words.forEach(w=>out.push({w,lang:"en"})));return out}
+function allWords(){const out=[];LESSONS.forEach(l=>(l.words||[]).forEach(w=>out.push({w,lang:"zh"})));EN.forEach(l=>l.words.forEach(w=>out.push({w,lang:"en"})));Object.entries(S.xw||{}).forEach(([hz,i])=>out.push({w:[hz,i[0],i[1],"","",""],lang:"zh"}));return out}
 function dueList(){const t=today();return allWords().filter(o=>{const c=S.cards[ck(o.w,o.lang)];return c&&c.due<=t})}
 
 // ---------- MOTOR DE LECCIONES ----------
@@ -558,7 +563,7 @@ function render(){
   $("cp").onclick=()=>{navigator.clipboard.writeText($("nt").innerText).then(()=>toast("Copiado ✓")).catch(()=>toast("No pude copiar"))};$("n").onclick=next;return}
  if(st.t==="end"){const isNew=S.done[curLesson.id]===undefined,pct=asked?Math.round(score/asked*100):100;S.done[curLesson.id]=Math.max(S.done[curLesson.id]||0,pct);if(isNew&&!S.seals.includes(curLesson.id))S.seals.push(curLesson.id);S.goalLessons++;addXp(50);
   stage.innerHTML=`<div class="card flash"><div class="seal hz" style="width:120px;height:120px;font-size:64px">${curLesson.seal}</div><h1 style="margin-top:18px">${isNew?"¡Nuevo sello!":"¡Lección repetida!"}</h1><p>${asked?`Acertaste ${score} de ${asked} (${pct}%).`:""} +${50+score*10} puntos.</p><p class="sub">${curLang==="zh"?"太棒了！ Tài bàng le! — ¡Genial!":"Well done!"}</p><div class="btns"><button class="btn" id="n">Continuar</button>${curLang==="zh"&&curLesson.words&&!STANDALONE?`<button class="btn alt" id="t">Conversar con estas palabras</button>`:""}</div></div>`;
-  endCalls(stage.querySelector(".btns"));$("n").onclick=()=>show(curLang==="en"?"en":"home");if($("t"))$("t").onclick=()=>{chatLog=[];show("talk")};return}
+  endCalls(stage.querySelector(".btns"));endStories(stage.querySelector(".btns"));$("n").onclick=()=>show(curLang==="en"?"en":"home");if($("t"))$("t").onclick=()=>{chatLog=[];show("talk")};return}
 }
 
 // ---------- DICTADO ----------
@@ -642,6 +647,9 @@ const EXTRA={
 "他们":["tāmen","ellos","they"],"一点":["yìdiǎn","un poco","a little"],"不太":["bú tài","no muy","not very"],
 "星期一":["xīngqīyī","lunes","Monday"],"星期二":["xīngqī'èr","martes","Tuesday"],"星期三":["xīngqīsān","miércoles","Wednesday"],
 "星期四":["xīngqīsì","jueves","Thursday"],"星期五":["xīngqīwǔ","viernes","Friday"],"星期六":["xīngqīliù","sábado","Saturday"],
+"家人":["jiārén","familia (las personas)","family members"],"儿子":["érzi","hijo","son"],"女儿":["nǚ'ér","hija","daughter"],"孙女":["sūnnǚ","nieta","granddaughter"],
+"上课":["shàng kè","tener clase, empezar la clase","to have class"],"下午":["xiàwǔ","la tarde","afternoon"],"英国":["Yīngguó","Inglaterra, Reino Unido","the UK"],
+"为什么":["wèishénme","por qué","why"],"真的":["zhēn de","de verdad","really"],"好看":["hǎokàn","lindo (de ver)","good-looking"],"同学们":["tóngxuémen","chicos (a la clase)","class, everyone"],
 "星期天":["xīngqītiān","domingo","Sunday"],"星期日":["xīngqīrì","domingo","Sunday"]
 };
 // Caracteres sueltos, para el desglose de cada palabra y para los que aparecen solos. "pinyin|español|inglés"
@@ -697,7 +705,7 @@ const CH0={
 "叫":"jiào|llamarse|to be called","吗":"ma|(pregunta sí/no)|(yes/no question)","岁":"suì|años de edad|years old","几":"jǐ|cuántos|how many","号":"hào|número; día del mes|number; date",
 "月":"yuè|mes; luna|month; moon","年":"nián|año|year","写":"xiě|escribir|to write","书":"shū|libro|book","来":"lái|venir|to come","做":"zuò|hacer|to do",
 "哪":"nǎ|cuál|which","完":"wán|terminar|to finish","二":"èr|dos|two","三":"sān|tres|three","四":"sì|cuatro|four","五":"wǔ|cinco|five","六":"liù|seis|six",
-"七":"qī|siete|seven","八":"bā|ocho|eight","九":"jiǔ|nueve|nine","十":"shí|diez|ten","很":"hěn|muy|very"
+"七":"qī|siete|seven","八":"bā|ocho|eight","九":"jiǔ|nueve|nine","十":"shí|diez|ten","很":"hěn|muy|very","掉":"diào|caerse|to fall","姓":"xìng|apellidarse|surname","零":"líng|cero|zero","女":"nǚ|mujer|woman","孙":"sūn|nieto|grandchild","只":"zhǐ|solo|only","午":"wǔ|mediodía|noon","真":"zhēn|verdadero|real"
 };
 const CH={};for(const k in CH0)CH[k]=CH0[k].split("|");
 
@@ -707,6 +715,8 @@ const CAST={
  li:{hz:"李老师",py:"Lǐ lǎoshī",g:"李",c:"#3f6fb5",role:"Profesora de chino",pitch:1.05,rate:.72},
  nai:{hz:"王奶奶",py:"Wáng nǎinai",g:"奶",c:"#c9822b",role:"Abuela del mercado",pitch:.9,rate:.66},
  jie:{hz:"阿杰",py:"Ā Jié",g:"杰",c:"#7b5bb5",role:"Pintor viajero",pitch:.85,rate:.86},
+ lili:{hz:"丽丽",py:"Lìli",g:"丽",c:"#c2527a",role:"Compañera",pitch:1.25,rate:.85},
+ ming:{hz:"明明",py:"Míngming",g:"明",c:"#3b82c4",role:"Compañero",pitch:.85,rate:.85},
  long:{hz:"大龙",py:"Dà Lóng",g:"龙",c:"#2e8b6e",role:"Ingeniero de robots · Shanghái",pitch:.7,rate:.8}
 };
 // Turno: [quién, chino, pinyin, español, respuestas, incorrectas, pista]
@@ -885,13 +895,13 @@ function tz(text){return esc(text).replace(/[\u4e00-\u9fff]+/g,r=>seg(r).map(w=>
 function linkify(el){if(!el)return;const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
  while(tw.nextNode()){const n=tw.currentNode;if(/[\u4e00-\u9fff]/.test(n.nodeValue)&&!n.parentNode.closest(".w"))ns.push(n)}
  ns.forEach(n=>{const s=document.createElement("span");s.innerHTML=tz(n.nodeValue);n.replaceWith(...s.childNodes)})}
-function wPop(w){const i=wInfo(w);if(!i)return;const es=L()==="es";
+function wPop(w,nw){const i=wInfo(w);if(!i)return;const es=L()==="es",has=!!S.cards["zh:"+w];
  const parts=w.length>1?[...w].map(c=>{const x=CH[c]||WD[c];return x?`<div class="wp-c"><span class="hz">${c}</span><b>${x[0]}</b><span>${esc(es?x[1]:x[2])}</span></div>`:""}).join(""):"";
  let p=$("wpop");if(!p){p=document.createElement("div");p.id="wpop";document.body.appendChild(p)}
- p.innerHTML=`<div class="wp-card" role="dialog" aria-modal="true" aria-label="${w}"><button class="wp-x" aria-label="Cerrar">✕</button><div class="wp-top"><span class="hz wp-hz">${w}</span><button class="btn snd wp-snd" aria-label="Escuchar">🔊</button></div><div class="py">${i[0]}</div><div class="wp-m">${esc(es?i[1]:i[2])}</div>${parts?`<div class="wp-parts"><small>${es?"Carácter por carácter":"Character by character"}</small>${parts}</div>`:""}</div>`;
- p.hidden=false;const x=p.querySelector(".wp-x");p.querySelector(".wp-snd").onclick=()=>say(w);x.onclick=()=>p.hidden=true;p.onclick=e=>{if(e.target===p)p.hidden=true};x.focus();say(w)}
-document.addEventListener("click",e=>{const t=e.target.closest(".w");if(t){e.preventDefault();wPop(t.dataset.w)}});
-document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest(".w");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();wPop(t.dataset.w)}if(e.key==="Escape"&&$("wpop"))$("wpop").hidden=true});
+ p.innerHTML=`<div class="wp-card" role="dialog" aria-modal="true" aria-label="${w}"><button class="wp-x" aria-label="Cerrar">✕</button><div class="wp-top"><span class="hz wp-hz">${w}</span><button class="btn snd wp-snd" aria-label="Escuchar">🔊</button></div><div class="py">${i[0]}</div><div class="wp-m">${esc(es?i[1]:i[2])}</div>${parts?`<div class="wp-parts"><small>${es?"Carácter por carácter":"Character by character"}</small>${parts}</div>`:""}${nw?`<div class="btns" style="justify-content:flex-start;margin-top:14px"><button class="btn alt" id="wpAdd" ${has?"disabled":""}>${has?"✓ Ya está en repaso":"+ Agregar a repaso"}</button></div>`:""}</div>`;
+ p.hidden=false;const x=p.querySelector(".wp-x");p.querySelector(".wp-snd").onclick=()=>say(w);x.onclick=()=>p.hidden=true;p.onclick=e=>{if(e.target===p)p.hidden=true};if(nw&&!has)$("wpAdd").onclick=e=>{addToReview(w);e.currentTarget.disabled=true;e.currentTarget.textContent="✓ Ya está en repaso"};x.focus();say(w)}
+document.addEventListener("click",e=>{const t=e.target.closest(".w");if(t){e.preventDefault();wPop(t.dataset.w,t.classList.contains("nw"))}});
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest(".w");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();wPop(t.dataset.w,t.classList.contains("nw"))}if(e.key==="Escape"&&$("wpop"))$("wpop").hidden=true});
 
 // ---------- LLAMADAS ----------
 const FOOD={jz:["饺子","jiǎozi","dumplings"],mf:["米饭","mǐfàn","arroz"],pg:["苹果","píngguǒ","manzanas"]};
@@ -984,6 +994,257 @@ function finishCall(){const c=CC.c,max=c.t.length*10,pct=Math.round(CC.pts/max*1
  $("cAgain").onclick=()=>ringCall(c);$("cDone").onclick=()=>show("calls")}
 function endCalls(box){if(!box||curLang!=="zh"||!dict)return;const cs=CALLS.filter(c=>c.after===curLesson.id);
  if(cs.length&&$("n"))$("n").className="btn alt";cs.reverse().forEach(c=>{const b=document.createElement("button");b.className=c.review?"btn alt":"btn";b.innerHTML=`📞 ${c.review?"Repaso: ":""}<span class="hz">${c.who.map(w=>CAST[w].hz).join(" + ")}</span> te llama`;b.onclick=()=>ringCall(c);box.prepend(b)})}
+
+// ---------- CUENTOS ----------
+// Línea: [personaje o null si narra, chino, pinyin]. Pregunta: [pregunta, [correcta, otra, otra]]
+const STORIES=[
+{id:"s_hola1",after:"hola",long:0,who:["mei","li"],title:"Un choque en la puerta",l:[
+ ["mei","啊！对不起，老师！","À! Duìbuqǐ, lǎoshī!"],
+ ["li","没关系。你好，小美！","Méi guānxi. Nǐ hǎo, Xiǎo Měi!"],
+ ["mei","你好，李老师！","Nǐ hǎo, Lǐ lǎoshī!"],
+ ["li","这是你的书。","Zhè shì nǐ de shū."],
+ ["mei","谢谢老师！","Xièxie lǎoshī!"],
+ ["li","不客气。再见！","Bú kèqi. Zàijiàn!"],
+ ["mei","老师再见！","Lǎoshī zàijiàn!"]],
+ q:[["¿Qué le dice Xiǎo Měi a la profe cuando choca con ella?",["Perdón","Gracias","Chau"]],
+ ["¿Qué le devuelve la profe?",["Su libro","Su celular","Su mochila"]],
+ ["¿Qué responde la profe cuando Xiǎo Měi le da las gracias?",["De nada","No pasa nada","Hola"]]]},
+{id:"s_hola2",after:"hola",long:1,who:["nai","mei"],title:"Las manzanas de la abuela",l:[
+ [null,"小美去王奶奶的店。","Xiǎo Měi qù Wáng nǎinai de diàn."],
+ ["mei","奶奶，你好！","Nǎinai, nǐ hǎo!"],
+ ["nai","你好，你好！小美，你好吗？","Nǐ hǎo, nǐ hǎo! Xiǎo Měi, nǐ hǎo ma?"],
+ ["mei","我很好，谢谢奶奶！","Wǒ hěn hǎo, xièxie nǎinai!"],
+ [null,"啊！苹果掉了！","À! Píngguǒ diào le!"],
+ ["mei","对不起，对不起！","Duìbuqǐ, duìbuqǐ!"],
+ ["nai","没关系，没关系！","Méi guānxi, méi guānxi!"],
+ ["nai","这个苹果给你。","Zhège píngguǒ gěi nǐ."],
+ ["mei","谢谢奶奶！","Xièxie nǎinai!"],
+ ["nai","不客气！","Bú kèqi!"],
+ ["mei","奶奶再见！","Nǎinai zàijiàn!"],
+ ["nai","再见，小美！","Zàijiàn, Xiǎo Měi!"]],
+ q:[["¿Adónde va Xiǎo Měi?",["Al puesto de la abuela Wáng","A la escuela","Al laboratorio de Dà Lóng"]],
+ ["¿Qué se cae?",["Las manzanas","El té","Un libro"]],
+ ["¿Qué le regala la abuela?",["Una manzana","Un té","Dumplings"]]]},
+{id:"s_yo1",after:"yo",long:0,who:["mei","lili"],title:"La compañera nueva",l:[
+ ["mei","你好！我是小美。你叫什么名字？","Nǐ hǎo! Wǒ shì Xiǎo Měi. Nǐ jiào shénme míngzi?"],
+ ["lili","我叫丽丽。","Wǒ jiào Lìli."],
+ ["mei","丽丽，你是学生吗？","Lìli, nǐ shì xuésheng ma?"],
+ ["lili","是，我是学生。你是老师吗？","Shì, wǒ shì xuésheng. Nǐ shì lǎoshī ma?"],
+ ["mei","哈哈，不是！我不是老师，我也是学生！","Hāha, bú shì! Wǒ bú shì lǎoshī, wǒ yě shì xuésheng!"]],
+ q:[["¿Cómo se llama la chica nueva?",["Lìli","Xiǎo Měi","Míngming"]],
+ ["¿Lìli es profesora?",["No, es estudiante","Sí, es profesora","No lo dice"]],
+ ["¿Por qué se ríe Xiǎo Měi?",["Porque Lìli pensó que era profesora","Porque Lìli se cayó","Porque llegó tarde"]]]},
+{id:"s_yo2",after:"yo",long:1,who:["ming","li"],title:"¿Quién es la profe?",l:[
+ [null,"明明在学校。","Míngming zài xuéxiào."],
+ ["ming","你好！你是学生吗？","Nǐ hǎo! Nǐ shì xuésheng ma?"],
+ ["li","不是，我不是学生。","Bú shì, wǒ bú shì xuésheng."],
+ ["ming","你叫什么名字？","Nǐ jiào shénme míngzi?"],
+ ["li","我姓李。","Wǒ xìng Lǐ."],
+ ["ming","你是……李老师吗？","Nǐ shì… Lǐ lǎoshī ma?"],
+ ["li","是，我是你的老师！","Shì, wǒ shì nǐ de lǎoshī!"],
+ ["ming","啊！对不起，老师！","À! Duìbuqǐ, lǎoshī!"],
+ ["li","没关系。明明，你好！","Méi guānxi. Míngming, nǐ hǎo!"],
+ ["ming","老师好！","Lǎoshī hǎo!"]],
+ q:[["¿Qué piensa Míngming al principio?",["Que la profe Lǐ es una estudiante","Que es su mamá","Que es la abuela Wáng"]],
+ ["¿Cuál es el apellido de la profe?",["Lǐ","Wáng","Xiǎo"]],
+ ["¿Qué hace Míngming cuando se da cuenta?",["Pide perdón","Se va","Se ríe"]]]},
+{id:"s_num1",after:"num",long:0,who:["nai","mei"],title:"¿Cuántos años tenés?",l:[
+ ["nai","小美，你几岁？","Xiǎo Měi, nǐ jǐ suì?"],
+ ["mei","我十四岁。奶奶，你几岁？","Wǒ shísì suì. Nǎinai, nǐ jǐ suì?"],
+ ["nai","我？我七十八岁！","Wǒ? Wǒ qīshíbā suì!"],
+ ["mei","七十八！","Qīshíbā!"],
+ ["nai","哈哈，奶奶很老吗？","Hāha, nǎinai hěn lǎo ma?"],
+ ["mei","不老，不老！","Bù lǎo, bù lǎo!"]],
+ q:[["¿Cuántos años tiene Xiǎo Měi?",["14","13","18"]],
+ ["¿Cuántos años tiene la abuela?",["78","87","68"]],
+ ["¿Qué le contesta Xiǎo Měi al final?",["Que no es vieja","Que es muy vieja","Que no sabe"]]]},
+{id:"s_num2",after:"num",long:1,who:["li","ming","mei"],title:"La clase de números",l:[
+ ["li","同学们，一加一是几？","Tóngxuémen, yī jiā yī shì jǐ?"],
+ ["ming","二！","Èr!"],
+ ["li","对。三加五是几？","Duì. Sān jiā wǔ shì jǐ?"],
+ ["mei","八！","Bā!"],
+ ["li","很好。九减四是几？","Hěn hǎo. Jiǔ jiǎn sì shì jǐ?"],
+ ["ming","六！","Liù!"],
+ ["li","不对，明明。","Bú duì, Míngming."],
+ ["mei","是五！","Shì wǔ!"],
+ ["li","对！十减十是几？","Duì! Shí jiǎn shí shì jǐ?"],
+ ["ming","是……零！","Shì… líng!"],
+ ["li","很好，明明！","Hěn hǎo, Míngming!"]],
+ q:[["¿Cuánto es tres más cinco?",["Ocho","Seis","Nueve"]],
+ ["¿Quién se equivoca con nueve menos cuatro?",["Míngming","Xiǎo Měi","La profe Lǐ"]],
+ ["¿Cuánto es diez menos diez?",["Cero","Diez","Uno"]]]},
+{id:"s_fam1",after:"fam",long:0,who:["long","mei"],title:"La foto de Dà Lóng",l:[
+ ["long","小美，这是我的家人。","Xiǎo Měi, zhè shì wǒ de jiārén."],
+ ["mei","你家有几个人？","Nǐ jiā yǒu jǐ gè rén?"],
+ ["long","五个人：爸爸、妈妈、两个妹妹和我。","Wǔ gè rén: bàba, māma, liǎng gè mèimei hé wǒ."],
+ ["mei","你有哥哥吗？","Nǐ yǒu gēge ma?"],
+ ["long","没有。我是哥哥！","Méiyǒu. Wǒ shì gēge!"]],
+ q:[["¿Cuántos son en la familia de Dà Lóng?",["Cinco","Cuatro","Tres"]],
+ ["¿Cuántas hermanas menores tiene?",["Dos","Una","Ninguna"]],
+ ["¿Tiene hermano mayor?",["No, él es el hermano mayor","Sí, uno","Sí, dos"]]]},
+{id:"s_fam2",after:"fam",long:1,who:["nai","mei"],title:"La nieta de la abuela",l:[
+ ["mei","奶奶，你有几个孩子？","Nǎinai, nǐ yǒu jǐ gè háizi?"],
+ ["nai","我有三个孩子：两个儿子，一个女儿。","Wǒ yǒu sān gè háizi: liǎng gè érzi, yí gè nǚ'ér."],
+ ["nai","我的女儿有一个孩子。","Wǒ de nǚ'ér yǒu yí gè háizi."],
+ ["mei","是谁？","Shì shéi?"],
+ ["nai","是丽丽！她是你的同学！","Shì Lìli! Tā shì nǐ de tóngxué!"],
+ ["mei","丽丽是你的孙女？","Lìli shì nǐ de sūnnǚ?"],
+ ["nai","对！丽丽有一个哥哥，没有姐姐。","Duì! Lìli yǒu yí gè gēge, méiyǒu jiějie."],
+ ["mei","我没有哥哥，也没有姐姐。","Wǒ méiyǒu gēge, yě méiyǒu jiějie."],
+ ["nai","没关系！奶奶是你的朋友！","Méi guānxi! Nǎinai shì nǐ de péngyou!"]],
+ q:[["¿Cuántos hijos tiene la abuela Wáng?",["Tres","Dos","Uno"]],
+ ["¿Quién es la nieta de la abuela?",["Lìli","Xiǎo Měi","Míngming"]],
+ ["¿Xiǎo Měi tiene hermanos mayores?",["No","Sí, un hermano","Sí, una hermana"]]]},
+{id:"s_hora1",after:"hora",long:0,who:["ming","mei"],title:"¡Llegamos tarde!",l:[
+ ["ming","小美，现在几点？","Xiǎo Měi, xiànzài jǐ diǎn?"],
+ ["mei","现在八点五分。","Xiànzài bā diǎn wǔ fēn."],
+ ["ming","八点！我们八点上课！","Bā diǎn! Wǒmen bā diǎn shàng kè!"],
+ ["mei","啊！快！快！","À! Kuài! Kuài!"]],
+ q:[["¿Qué hora es?",["Las 8:05","Las 5:08","Las 8:00"]],
+ ["¿A qué hora empieza la clase?",["A las 8","A las 5","A las 9"]],
+ ["¿Llegan temprano?",["No, ya es tarde","Sí, muy temprano","No lo dice"]]]},
+{id:"s_hora2",after:"hora",long:1,who:["mei","lili"],title:"El cumpleaños de Lìli",l:[
+ ["mei","丽丽，今天几号？","Lìli, jīntiān jǐ hào?"],
+ ["lili","今天五月二十号。","Jīntiān wǔ yuè èrshí hào."],
+ ["mei","明天是你的生日！","Míngtiān shì nǐ de shēngrì!"],
+ ["lili","对！明天我十五岁！","Duì! Míngtiān wǒ shíwǔ suì!"],
+ ["mei","明天星期几？","Míngtiān xīngqī jǐ?"],
+ ["lili","星期六。","Xīngqīliù."],
+ ["mei","太好了！我们几点见面？","Tài hǎo le! Wǒmen jǐ diǎn jiànmiàn?"],
+ ["lili","下午三点，好吗？","Xiàwǔ sān diǎn, hǎo ma?"],
+ ["mei","好！明天见！","Hǎo! Míngtiān jiàn!"]],
+ q:[["¿Cuándo es el cumpleaños de Lìli?",["El 21 de mayo","El 20 de mayo","El 15 de mayo"]],
+ ["¿Cuántos años cumple?",["15","14","20"]],
+ ["¿A qué hora se ven?",["A las 3 de la tarde","A las 3 de la mañana","A las 6"]]]},
+{id:"s_comida1",after:"comida",long:0,who:["nai","mei"],title:"Dumplings y té",l:[
+ ["nai","小美，你想吃什么？","Xiǎo Měi, nǐ xiǎng chī shénme?"],
+ ["mei","我想吃饺子！","Wǒ xiǎng chī jiǎozi!"],
+ ["nai","你想喝什么？茶还是水？","Nǐ xiǎng hē shénme? Chá háishi shuǐ?"],
+ ["mei","我想喝茶。","Wǒ xiǎng hē chá."],
+ ["nai","好！饺子和茶！","Hǎo! Jiǎozi hé chá!"],
+ ["mei","奶奶的饺子很好吃！","Nǎinai de jiǎozi hěn hǎochī!"]],
+ q:[["¿Qué quiere comer Xiǎo Měi?",["Dumplings","Arroz","Manzanas"]],
+ ["¿Qué quiere tomar?",["Té","Agua","Nada"]],
+ ["¿Qué opina de los dumplings de la abuela?",["Que son muy ricos","Que no le gustan","Que están fríos"]]]},
+{id:"s_comida2",after:"comida",long:1,who:["jie","nai"],title:"Ā Jié tiene hambre",l:[
+ ["jie","奶奶，我很饿！","Nǎinai, wǒ hěn è!"],
+ ["nai","你想吃米饭吗？","Nǐ xiǎng chī mǐfàn ma?"],
+ ["jie","不想。我不喜欢米饭。","Bù xiǎng. Wǒ bù xǐhuan mǐfàn."],
+ ["nai","你喜欢吃苹果吗？","Nǐ xǐhuan chī píngguǒ ma?"],
+ ["jie","喜欢！可是苹果不是饭。","Xǐhuan! Kěshì píngguǒ bú shì fàn."],
+ ["nai","哈哈！那你想吃什么？","Hāha! Nà nǐ xiǎng chī shénme?"],
+ ["jie","我想吃饺子！很多很多饺子！","Wǒ xiǎng chī jiǎozi! Hěn duō hěn duō jiǎozi!"],
+ ["nai","好！奶奶给你做三十个饺子！","Hǎo! Nǎinai gěi nǐ zuò sānshí gè jiǎozi!"],
+ ["jie","三十个？太好了！谢谢奶奶！","Sānshí gè? Tài hǎo le! Xièxie nǎinai!"]],
+ q:[["¿Qué no le gusta a Ā Jié?",["El arroz","Los dumplings","Las manzanas"]],
+ ["¿Qué quiere comer al final?",["Muchos dumplings","Arroz","Una manzana"]],
+ ["¿Cuántos dumplings le va a hacer la abuela?",["30","13","3"]]]},
+{id:"s_paises1",after:"paises",long:0,who:["mei","jie"],title:"Una amiga de Argentina",l:[
+ ["mei","阿杰，你是哪国人？","Ā Jié, nǐ shì nǎ guó rén?"],
+ ["jie","我是中国人。你呢？","Wǒ shì Zhōngguó rén. Nǐ ne?"],
+ ["mei","我也是中国人。我有一个朋友，她是阿根廷人！","Wǒ yě shì Zhōngguó rén. Wǒ yǒu yí gè péngyou, tā shì Āgēntíng rén!"],
+ ["jie","阿根廷人！她叫什么名字？","Āgēntíng rén! Tā jiào shénme míngzi?"],
+ ["mei","她叫{N}。","Tā jiào {n}."],
+ ["jie","{N}会说汉语吗？","{n} huì shuō Hànyǔ ma?"],
+ ["mei","会，她会说一点儿汉语！","Huì, tā huì shuō yìdiǎnr Hànyǔ!"]],
+ q:[["¿De dónde es Ā Jié?",["De China","De Argentina","De España"]],
+ ["¿De dónde es la amiga de Xiǎo Měi?",["De Argentina","De China","De Inglaterra"]],
+ ["¿Habla chino la amiga?",["Un poco","Muy bien","Nada"]]]},
+{id:"s_paises2",after:"paises",long:1,who:["li","jie"],title:"Ā Jié y los idiomas",l:[
+ ["li","阿杰，你会说英语吗？","Ā Jié, nǐ huì shuō Yīngyǔ ma?"],
+ ["jie","会一点儿。我在英国画过画。","Huì yìdiǎnr. Wǒ zài Yīngguó huà guo huà."],
+ ["li","你会说西班牙语吗？","Nǐ huì shuō Xībānyáyǔ ma?"],
+ ["jie","也会一点儿！我想去阿根廷。","Yě huì yìdiǎnr! Wǒ xiǎng qù Āgēntíng."],
+ ["li","为什么？","Wèishénme?"],
+ ["jie","因为阿根廷很大，很美！我想画阿根廷。","Yīnwèi Āgēntíng hěn dà, hěn měi! Wǒ xiǎng huà Āgēntíng."],
+ ["li","我是中国人，我只会说汉语。","Wǒ shì Zhōngguó rén, wǒ zhǐ huì shuō Hànyǔ."],
+ ["jie","没关系，老师！汉语很好！","Méi guānxi, lǎoshī! Hànyǔ hěn hǎo!"]],
+ q:[["¿Dónde pintó Ā Jié antes?",["En Inglaterra","En Argentina","En España"]],
+ ["¿Por qué quiere ir a Argentina?",["Porque es grande y linda","Porque tiene familia ahí","Porque hace frío"]],
+ ["¿Qué idiomas habla la profe Lǐ?",["Solo chino","Chino e inglés","Chino y español"]]]},
+{id:"s_escuela1",after:"escuela",long:0,who:["ming","mei"],title:"El carácter misterioso",l:[
+ ["ming","小美，这个字怎么读？","Xiǎo Měi, zhège zì zěnme dú?"],
+ ["mei","这个字读“书”。","Zhège zì dú “shū”."],
+ ["ming","那个字呢？","Nàge zì ne?"],
+ ["mei","那个字……我不认识！","Nàge zì… wǒ bú rènshi!"],
+ ["ming","哈哈，我们问李老师吧！","Hāha, wǒmen wèn Lǐ lǎoshī ba!"]],
+ q:[["¿Qué carácter sabe leer Xiǎo Měi?",["书 (libro)","字 (carácter)","Ninguno"]],
+ ["¿Xiǎo Měi conoce el segundo carácter?",["No","Sí","No lo dice"]],
+ ["¿A quién le van a preguntar?",["A la profe Lǐ","A la abuela Wáng","A Dà Lóng"]]]},
+{id:"s_escuela2",after:"escuela",long:1,who:["mei","long"],title:"Un visitante en la escuela",l:[
+ [null,"小美在学校学习。","Xiǎo Měi zài xuéxiào xuéxí."],
+ ["long","你好！你在读什么书？","Nǐ hǎo! Nǐ zài dú shénme shū?"],
+ ["mei","我在读汉语书。你是老师吗？","Wǒ zài dú Hànyǔ shū. Nǐ shì lǎoshī ma?"],
+ ["long","不是，我是大龙。我以前是这个学校的学生！","Bú shì, wǒ shì Dà Lóng. Wǒ yǐqián shì zhège xuéxiào de xuésheng!"],
+ ["mei","真的吗？","Zhēn de ma?"],
+ ["long","真的！我认识李老师。她是我的老师！","Zhēn de! Wǒ rènshi Lǐ lǎoshī. Tā shì wǒ de lǎoshī!"],
+ ["mei","她也是我的老师！","Tā yě shì wǒ de lǎoshī!"],
+ ["long","你喜欢写汉字吗？","Nǐ xǐhuan xiě Hànzì ma?"],
+ ["mei","喜欢，可是很难！","Xǐhuan, kěshì hěn nán!"],
+ ["long","我写的字不好看！我喜欢做机器人。","Wǒ xiě de zì bù hǎokàn! Wǒ xǐhuan zuò jīqìrén."],
+ ["mei","哈哈！","Hāha!"]],
+ q:[["¿Qué está leyendo Xiǎo Měi?",["Un libro de chino","Un libro de robots","Una revista"]],
+ ["¿Quién era antes alumno de esa escuela?",["Dà Lóng","Ā Jié","Míngming"]],
+ ["¿Qué dice Dà Lóng de su letra?",["Que no es linda","Que es muy linda","Que no sabe escribir"]]]}
+];
+
+// ---------- CUENTOS (pantallas) ----------
+EN.length=0;
+for(const k in (S.xw||{}))ENM[k]=ENM[k]||[S.xw[k][2],""];
+const NONEW=new Set(["小美","李老师","王奶奶","阿杰","大龙","丽丽","明明","索菲","苏菲","奶奶","哈哈","啊","喂","哎呀"]);
+function knownUpTo(id){const s=new Set();for(const l of LESSONS){(l.words||[]).forEach(w=>s.add(w[0]));if(l.id===id)break}return s}
+function lessonWord(w){for(const l of LESSONS)for(const x of (l.words||[]))if(x[0]===w)return x;return null}
+function tzS(text,known){return esc(text).replace(/[\u4e00-\u9fff]+/g,r=>seg(r).map(w=>{if(!wInfo(w))return w;const nw=!known.has(w)&&!NONEW.has(w)&&!/^[一二三四五六七八九十]+$/.test(w);return `<span class="w${nw?" nw":""}" role="button" tabindex="0" data-w="${w}">${w}</span>`}).join(""))}
+function addToReview(w){const key="zh:"+w;if(!lessonWord(w)){const i=wInfo(w);S.xw=S.xw||{};S.xw[w]=[i[0],i[1],i[2]];ENM[w]=ENM[w]||[i[2],""]}if(!S.cards[key])S.cards[key]={box:1,due:addDate(0)};save();toast("Agregada a repaso ✓")}
+// Voz con aviso al terminar, para leer el cuento entero
+let readAll=false;
+function speakCb(text,who,cb){const p=CAST[who]||{},done=()=>{cb&&cb();cb=null};
+ try{if(window.speechSynthesis&&zhVoice){const u=new SpeechSynthesisUtterance(text);u.voice=zhVoice;u.lang=zhVoice.lang;u.rate=(p.rate||.8);u.pitch=p.pitch||1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return}}catch(e){}
+ if(tts)tts.speak(text,{language:"zh",rate:.85}).then(done).catch(done);else{toast("Tu navegador no tiene voz en chino");setTimeout(done,600)}}
+function stopRead(){readAll=false;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".st-line.now").forEach(x=>x.classList.remove("now"));const b=$("stAll");if(b)b.innerHTML="🔊 Escuchar todo"}
+function paintStories(){const box=$("storyList");
+ box.innerHTML=LESSONS.filter(l=>STORIES.some(s=>s.after===l.id)).map(l=>{const open=S.done[l.id]!==undefined;
+  return `<h2 class="st-h">${esc(l.title)}</h2>`+STORIES.filter(s=>s.after===l.id).map(s=>{const best=(S.stories||{})[s.id];
+   return `<button class="lesson st-row ${best!==undefined?"done":""} ${open?"":"lock"}" data-id="${s.id}" ${open?"":"aria-disabled=true"}><span class="avs">${avHtml(s.who[0])}</span><span><b>${esc(s.title)}</b><small>${s.long?"Cuento largo":"Cuento corto"} · ${open?(best!==undefined?"Leído · "+best+"%":"Nuevo"):"Después de «"+esc(l.title)+"»"}</small></span><span class="go">${open?"📖":"🔒"}</span></button>`}).join("")}).join("")
+  +`<p class="sub" style="margin-top:18px">Pronto: cuentos de las lecciones 9 a 16.</p>`;
+ box.querySelectorAll(".st-row").forEach(b=>b.onclick=()=>{const s=STORIES.find(x=>x.id===b.dataset.id);if(S.done[s.after]===undefined)return toast("Primero terminá la lección");openStory(s)})}
+let ST=null;
+function openStory(s){stopRead();show("story");const V=cvars(),known=knownUpTo(s.after),l=LESSONS.find(x=>x.id===s.after);ST={s,qi:0,ok:0};
+ $("storyBox").innerHTML=`<div class="lhead"><button class="x" id="stX" aria-label="Salir del cuento">✕</button><div class="bar"><i id="stBar" style="width:0"></i></div></div>
+ <div class="st-head"><span class="avs">${s.who.slice(0,3).map(w=>avHtml(w)).join("")}</span><div><b>${esc(s.title)}</b><small>${s.long?"Cuento largo":"Cuento corto"} · ${esc(l.title)}</small></div></div>
+ <div class="tools"><button class="chip" id="stPy" aria-pressed="${S.storyPy!==0}">Pinyin</button><button class="chip" id="stAll">🔊 Escuchar todo</button></div>
+ <div class="card st-text ${S.storyPy===0?"nopy":""}" id="stText">${s.l.map((x,i)=>{const zh=fillV(x[1],V),py=fillV(x[2],V),nm=x[0]?CAST[x[0]]:null;
+  return `<div class="st-line" data-i="${i}"><button class="st-snd" aria-label="Escuchar oración">🔊</button><div><div class="hz st-zh">${nm?`<span class="st-who">${nm.hz}：</span>`:""}${tzS(zh,known)}</div><div class="st-py">${nm?esc(nm.py)+": ":""}${esc(py)}</div></div></div>`}).join("")}</div>
+ <p class="taphint"><span class="nwkey">amarillo</span> = palabra nueva. Tocala para ver qué significa y agregarla a repaso.</p>
+ <div class="btns"><button class="btn" id="stGo">Ir a las preguntas</button></div>`;
+ const lines=[...document.querySelectorAll(".st-line")],sayLine=(i,cb)=>{const x=s.l[i];lines.forEach(e=>e.classList.toggle("now",+e.dataset.i===i));speakCb(fillV(x[1],V),x[0],cb)};
+ lines.forEach(e=>e.querySelector(".st-snd").onclick=()=>{stopRead();try{speechSynthesis.cancel()}catch(er){}sayLine(+e.dataset.i,()=>e.classList.remove("now"))});
+ $("stPy").onclick=e=>{S.storyPy=S.storyPy===0?1:0;save();e.currentTarget.setAttribute("aria-pressed",S.storyPy!==0);$("stText").classList.toggle("nopy",S.storyPy===0)};
+ $("stAll").onclick=()=>{if(readAll)return stopRead();try{speechSynthesis.cancel()}catch(er){}readAll=true;$("stAll").innerHTML="⏹ Parar";
+  const go=i=>{if(!readAll)return;if(i>=s.l.length)return stopRead();sayLine(i,()=>setTimeout(()=>go(i+1),350))};go(0)};
+ $("stX").onclick=()=>{stopRead();show("stories")};$("stGo").onclick=()=>{stopRead();storyQ()}}
+function storyQ(){const s=ST.s,q=s.q[ST.qi],opts=shuf(q[1].map((t,k)=>({t,ok:k===0})));$("stBar").style.width=((ST.qi+1)/(s.q.length+1)*100)+"%";
+ $("storyBox").querySelectorAll(".st-head,.tools,.st-text,.taphint,.btns,.card").forEach(e=>e.remove());
+ const st=document.createElement("div");st.className="card flash";st.style.marginTop="14px";
+ st.innerHTML=`<p class="sub" style="margin:0">Pregunta ${ST.qi+1} de ${s.q.length}</p><p class="q" style="text-align:left;margin-top:6px">${esc(q[0])}</p><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o.t)}</button>`).join("")}</div><div class="fb" id="stFb"></div><div class="btns"><button class="btn alt" id="stBack">Ver el cuento</button></div>`;
+ $("storyBox").appendChild(st);$("stBack").onclick=()=>openStory(s);
+ const bs=[...st.querySelectorAll(".opt")];bs.forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.j];bs.forEach(x=>x.disabled=true);bs[opts.findIndex(x=>x.ok)].classList.add("ok");
+  if(o.ok){ST.ok++;addXp(10);$("stFb").textContent="¡Bien! 很好！"}else{b.classList.add("no");$("stFb").textContent="Era: "+q[1][0]}
+  setTimeout(()=>{ST.qi++;if(ST.qi<s.q.length)storyQ();else storyEnd()},o.ok?900:1700)})}
+function storyEnd(){const s=ST.s,pct=Math.round(ST.ok/s.q.length*100);S.stories=S.stories||{};const isNew=S.stories[s.id]===undefined;S.stories[s.id]=Math.max(S.stories[s.id]||0,pct);addXp(20);$("stBar").style.width="100%";
+ const next=STORIES.find(x=>x.after===s.after&&x.id!==s.id&&(S.stories||{})[x.id]===undefined);
+ $("storyBox").querySelectorAll(".card").forEach(e=>e.remove());const c=document.createElement("div");c.className="card flash";c.style.cssText="margin-top:14px;text-align:center";
+ c.innerHTML=`<div class="big hz">书</div><h1>${isNew?"¡Cuento leído!":"¡Leído otra vez!"}</h1><p>Acertaste ${ST.ok} de ${s.q.length}. +${20+ST.ok*10} puntos.</p><div class="btns">${next?`<button class="btn alt" id="stNext">📖 Leer «${esc(next.title)}»</button>`:""}<button class="btn" id="stOk">Listo</button></div>`;
+ $("storyBox").appendChild(c);$("stOk").onclick=()=>show("stories");if(next)$("stNext").onclick=()=>openStory(next)}
+function endStories(box){if(!box||curLang!=="zh")return;const ss=STORIES.filter(s=>s.after===curLesson.id);if(!ss.length)return;const s=ss.find(x=>(S.stories||{})[x.id]===undefined)||ss[0];
+ const b=document.createElement("button");b.className="btn alt";b.textContent="📖 Leer el cuento";b.onclick=()=>openStory(s);const n=$("n");if(n){n.className="btn alt";box.insertBefore(b,n)}else box.appendChild(b)}
+// Ajustes: idioma de las palabras
+function openSettings(){let p=$("wpop");if(!p){p=document.createElement("div");p.id="wpop";document.body.appendChild(p)}
+ p.innerHTML=`<div class="wp-card" role="dialog" aria-modal="true" aria-label="Ajustes"><button class="wp-x" aria-label="Cerrar">✕</button><b style="font-size:18px">Ajustes</b><p class="sub" style="margin:10px 0 8px">Idioma de los significados y traducciones de las palabras.</p><div class="btns" style="justify-content:flex-start;margin:0"><button class="btn alt" id="lgEn">English</button><button class="btn alt" id="lgEs">Español</button></div></div>`;
+ p.hidden=false;const mk=()=>{$("lgEn").style.borderColor=L()==="en"?"var(--red)":"";$("lgEs").style.borderColor=L()==="es"?"var(--red)":""};mk();
+ $("lgEn").onclick=()=>{S.lang="en";save();mk();toast("Words in English")};$("lgEs").onclick=()=>{S.lang="es";save();mk();toast("Palabras en español")};
+ p.querySelector(".wp-x").onclick=()=>p.hidden=true;p.onclick=e=>{if(e.target===p)p.hidden=true}}
+$("setBtn").onclick=openSettings;
 
 // ---------- VERSIÓN INDEPENDIENTE (GitHub Pages) ----------
 const STANDALONE=!(window.claude&&window.claude.use);
