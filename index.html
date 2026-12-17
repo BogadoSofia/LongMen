@@ -61,29 +61,31 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .rb{display:grid;justify-items:center;gap:6px;background:none;border:0;font-weight:600}
 .rb i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:28px;color:#fff}
 .rb.ok i{background:var(--ok)}.rb.no i{background:var(--red)}
-.call{display:flex;flex-direction:column;gap:10px}
-.call-top{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
-.call-top .who{flex:1;line-height:1.25}.call-top small{color:var(--soft);font-variant-numeric:tabular-nums}
-.hang{border:0;background:var(--red);color:#fff;border-radius:50%;width:46px;height:46px;font-size:18px}
-.clog{display:flex;flex-direction:column;gap:10px;min-height:120px}
-.bub{max-width:88%;border-radius:18px;padding:10px 14px;background:var(--card);border:1px solid var(--line)}
-.bub.them{align-self:flex-start;border-top-left-radius:6px}
-.bub.me{align-self:flex-end;border-top-right-radius:6px;background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-.bub .nm{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);margin-bottom:4px}
-.b-hz{font-size:21px;line-height:1.5}.b-py{color:var(--red);font-weight:600;font-size:15px}.b-es{font-size:15px;color:var(--soft)}
-.b-audio{display:none;color:var(--soft)}
-.call.no-hz .b-hz,.call.no-py .b-py,.call.no-es .b-es{display:none}
-.call.no-hz.no-py.no-es .b-audio{display:block}
-.tools{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:600}
-.chip[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-.cans{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
-.mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:34px;box-shadow:0 6px 18px color-mix(in srgb,var(--red) 35%,transparent)}
-.mic.on{animation:pulse 1s ease-in-out infinite;background:var(--ok)}
-.cans .opts{margin-top:10px}
-.cans .opt .py{font-size:14px;display:block}
-.cans .fb{font-weight:600;min-height:0}
-.model{margin-top:8px;font-size:15px}
+.av.lg{width:96px;height:96px;font-size:48px;box-shadow:0 0 0 3px #17130f}
+.avs .av.lg+.av.lg{margin-left:-28px}
+#callBox.callscreen{position:fixed;inset:0;z-index:20;background:#17130f;color:#f1e8d8;display:flex;flex-direction:column;align-items:center;padding:calc(40px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));overflow:auto}
+.callscreen .w{border-bottom-color:rgb(224 84 61/.5)}
+.cs-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cs-name{font-size:30px;margin-top:14px}
+.cs-time{font-size:14px;color:#b5a993;font-variant-numeric:tabular-nums}
+.cs-mid{width:100%;max-width:520px;margin-top:38px;display:flex;flex-direction:column;gap:12px}
+.cs-line{align-self:flex-start;max-width:88%;background:#2a231c;border-radius:6px 20px 20px 20px;padding:14px 18px;cursor:pointer}
+.cs-line.in{animation:csIn .3s ease-out}
+@keyframes csIn{from{opacity:0;transform:translateY(8px)}}
+.cs-line .b-hz{font-size:26px;line-height:1.5}
+.cs-line .b-py,.cs-hint .b-py{color:#e0543d;font-weight:600;font-size:16px}
+.cs-hint{align-self:flex-start;max-width:88%;border:1.5px dashed #5a4c3c;border-radius:16px;padding:10px 14px;display:grid;gap:2px;cursor:pointer;font-size:20px;color:#d8ccb8}
+.cs-me{align-self:flex-end;max-width:80%;background:#2f7d4f;color:#fff;border-radius:20px 6px 20px 20px;padding:10px 16px;font-size:20px;animation:csIn .25s ease-out}
+.cs-me.miss{background:#4a3f33}
+.cs-me[hidden],.cs-hint[hidden]{display:none}
+.cs-status{flex:1;display:flex;align-items:flex-end;justify-content:center;text-align:center;min-height:56px;padding-bottom:16px;color:#b5a993;font-size:15px}
+.cs-btns{position:relative;width:100%;max-width:360px;display:flex;justify-content:center;gap:44px}
+.cs-b{display:grid;justify-items:center;gap:6px;font-size:13px;color:#b5a993}
+.cs-mic,.cs-hang{width:72px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff}
+.cs-mic{background:#3a3128}.cs-mic.on{background:#2f7d4f;animation:pulse 1s ease-in-out infinite}.cs-mic:disabled{opacity:.5}
+.cs-hang{background:#e24b4a}
+.cs-bulb{position:absolute;left:0;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:#2a231c;font-size:22px;opacity:.55}
+.cs-bulb:hover,.cs-bulb:focus-visible{opacity:.9}
 .cl-row .go small{display:block}
 .score{font-size:44px;font-weight:700;color:var(--red);margin:6px 0}
 .mem{font-size:14px;color:var(--soft);margin-top:4px}
@@ -224,7 +226,7 @@ h2{font-size:20px;margin:24px 0 10px}
 </section>
 <section class="view" id="v-calls">
  <h1>Llamadas</h1>
- <p class="sub">Al terminar ciertas lecciones te llama alguien. Respondé en chino con el micrófono o, si no podés hablar, tocando la respuesta.</p>
+ <p class="sub">Al terminar ciertas lecciones te llama alguien. Respondé en chino con el micrófono.</p>
  <div class="path" id="callList"></div>
  <div class="card" style="margin-top:14px"><b>Tu nombre en chino</b><p class="sub" style="margin:4px 0 0">Así te llaman los personajes. Podés cambiarlo cuando quieras.</p><div class="nameset"><input id="nmHz" class="hz" aria-label="Nombre en caracteres" maxlength="4"><input id="nmPy" aria-label="Nombre en pinyin"><button class="btn" id="nmSave">Guardar</button></div></div>
 </section>
@@ -919,6 +921,8 @@ function sayAs(text,who,slow){const p=CAST[who]||{};try{if(window.speechSynthesi
  if(tts)tts.speak(text,{language:"zh",rate:slow?.6:.85}).catch(()=>{});else toast("Tu navegador no tiene voz en chino")}
 const avHtml=(w,cls="")=>`<span class="av ${cls}" style="--c:${CAST[w].c}" aria-hidden="true">${CAST[w].g}</span>`;
 function paintCalls(){const box=$("callList");
+ if(!dict){box.innerHTML=`<div class="card"><b>Las llamadas necesitan micrófono</b><p class="sub" style="margin:4px 0 0">Este navegador no reconoce la voz. Abrí Lóngmén en Chrome (en la compu o en el celular) para hablar con los personajes.</p></div>`}else
+
  box.innerHTML=CALLS.map((c,i)=>{const open=callOpen(c),best=(S.calls||{})[c.id],l=LESSONS.find(x=>x.id===c.after),names=c.who.map(w=>CAST[w].hz).join(" + ");
   return `<button class="lesson cl-row ${best!==undefined?"done":""} ${open?"":"lock"}" data-i="${i}" ${open?"":"aria-disabled=true"}><span class="avs">${c.who.slice(0,3).map(w=>avHtml(w)).join("")}</span><span><b>${c.review?"★ ":""}${esc(c.title)}</b><small><span class="hz">${names}</span> · ${open?(best!==undefined?"Mejor: "+best+"%":"Nueva"):"Después de «"+esc(l.title)+"»"}</small></span><span class="go">${open?"📞":"🔒"}</span></button>`}).join("");
  box.querySelectorAll(".cl-row").forEach(b=>b.onclick=()=>{const c=CALLS[+b.dataset.i];if(!callOpen(c))return toast("Primero terminá la lección");ringCall(c)});
@@ -931,65 +935,54 @@ function ringStart(){try{actx=actx||new (window.AudioContext||window.webkitAudio
 function ringStop(){clearInterval(ringT);ringT=null}
 
 let CC=null;
+const SVG_PHONE=`<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" style="transform:rotate(135deg)"><path fill="currentColor" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>`;
+const SVG_MIC=`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
 function ringCall(c){endCallState();show("call");const names=c.who.map(w=>CAST[w].hz).join(" y ");
+ $("callBox").className="";
  $("callBox").innerHTML=`<div class="ring"><div class="avs pulse">${c.who.slice(0,3).map(w=>avHtml(w,"xl")).join("")}</div><h1 class="hz">${names}</h1><p class="sub">${c.who.length>1?"Te están llamando…":esc(CAST[c.who[0]].role)+" · te está llamando…"}</p><p><b>${esc(c.title)}</b></p>
- <div class="ring-btns"><button class="rb no" id="rNo"><i>✕</i>Ahora no</button><button class="rb ok" id="rOk"><i>📞</i>Atender</button></div>
- ${dict?"":`<p class="sub" style="margin-top:22px">Sin micrófono en este navegador: vas a responder tocando.</p>`}</div>`;
+ <div class="ring-btns"><button class="rb no" id="rNo"><i>✕</i>Ahora no</button><button class="rb ok" id="rOk"><i>📞</i>Atender</button></div></div>`;
  ringStart();$("rNo").onclick=()=>{ringStop();show("calls")};$("rOk").onclick=()=>{ringStop();startCall(c)}}
-function startCall(c){const V=cvars(),pref=S.callView||{hz:1,py:1,es:0};
- CC={c,i:0,V,pts:0,miss:0,t0:Date.now(),tap:!dict||!!S.callTap,pref};
- $("callBox").innerHTML=`<div class="call" id="callEl"><div class="call-top"><span class="avs">${c.who.slice(0,3).map(w=>avHtml(w)).join("")}</span><div class="who"><b class="hz">${c.who.map(w=>CAST[w].hz).join(" · ")}</b><br><small id="cTime">00:00</small></div><button class="hang" id="cHang" aria-label="Colgar">📵</button></div>
- <div class="clog" id="cLog" aria-live="polite"></div>
- <div class="tools"><button class="chip" id="tHz" aria-pressed="${!!pref.hz}">汉字</button><button class="chip" id="tPy" aria-pressed="${!!pref.py}">Pinyin</button><button class="chip" id="tEs" aria-pressed="${!!pref.es}">Español</button><button class="chip" id="tRe">🔁 Repetir</button><button class="chip" id="tSl">🐢 Lento</button></div>
- <div class="cans" id="cAns"></div></div>`;
- const el=$("callEl"),tg=(k,b)=>{pref[k]=pref[k]?0:1;S.callView=pref;save();b.setAttribute("aria-pressed",!!pref[k]);paintView()},paintView=()=>{el.classList.toggle("no-hz",!pref.hz);el.classList.toggle("no-py",!pref.py);el.classList.toggle("no-es",!pref.es)};paintView();
- $("tHz").onclick=e=>tg("hz",e.currentTarget);$("tPy").onclick=e=>tg("py",e.currentTarget);$("tEs").onclick=e=>tg("es",e.currentTarget);
- $("tRe").onclick=()=>speakTurn(false);$("tSl").onclick=()=>speakTurn(true);$("cHang").onclick=()=>{endCallState();show("calls")};
- CC.timer=setInterval(()=>{const s=Math.floor((Date.now()-CC.t0)/1000);$("cTime").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+function startCall(c){CC={c,i:0,V:cvars(),pts:0,miss:0,t0:Date.now()};const box=$("callBox");box.className="callscreen";
+ box.innerHTML=`<div class="cs-head"><div class="avs">${c.who.slice(0,3).map(w=>avHtml(w,"lg")).join("")}</div><div class="cs-name hz" id="csName"></div><div class="cs-time" id="cTime">00:00</div></div>
+ <div class="cs-mid"><div class="cs-line" id="cLine" title="Tocá para volver a escuchar"></div><div class="cs-hint" id="cHintBox" hidden></div><div class="cs-me" id="cMe" hidden></div></div>
+ <div class="cs-status" id="cFb" aria-live="polite"></div>
+ <div class="cs-btns"><button class="cs-bulb" id="cHint" aria-label="Pista">💡</button><div class="cs-b"><button class="cs-mic" id="cMic" aria-label="Hablar">${SVG_MIC}</button><span>Hablar</span></div><div class="cs-b"><button class="cs-hang" id="cHang" aria-label="Colgar">${SVG_PHONE}</button><span>Colgar</span></div></div>`;
+ $("cHang").onclick=()=>{endCallState();show("calls")};$("cHint").onclick=showHint;$("cMic").onclick=micTurn;
+ $("cLine").onclick=e=>{if(!e.target.closest(".w"))speakTurn(false)};
+ CC.timer=setInterval(()=>{if(!CC)return;const s=Math.floor((Date.now()-CC.t0)/1000);$("cTime").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
  playTurn()}
-function endCallState(){ringStop();if(CC){clearInterval(CC.timer);CC=null}try{speechSynthesis.cancel()}catch(e){}if(listening&&dict)dict.stop().catch(()=>{})}
+function endCallState(){ringStop();if(CC){clearInterval(CC.timer);CC=null}const b=$("callBox");if(b)b.className="";try{speechSynthesis.cancel()}catch(e){}if(listening&&dict)dict.stop().catch(()=>{})}
 const curT=()=>CC.c.t[CC.i];
 function speakTurn(slow){if(CC&&CC.c.t[CC.i])sayAs(fillV(curT()[1],CC.V),curT()[0],slow)}
-function bubble2(who,hz,py,es,me){const b=document.createElement("div");b.className="bub "+(me?"me":"them");
- b.innerHTML=me?`<div class="b-hz hz">${tz(hz)}</div>${py?`<div class="b-py">${esc(py)}</div>`:""}`:`<div class="nm">${avHtml(who,"sm")}<span class="hz">${CAST[who].hz}</span></div><div class="b-hz hz">${tz(hz)}</div><div class="b-py">${esc(py)}</div><div class="b-es">${esc(es)}</div><div class="b-audio">🔊 …</div>`;
- $("cLog").appendChild(b);b.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function playTurn(){const t=curT(),V=CC.V;CC.miss=0;CC.hint=0;
- bubble2(t[0],fillV(t[1],V),fillV(t[2],V),fillV(t[3],V));setTimeout(()=>speakTurn(false),250);paintAns()}
-function paintAns(){const a=$("cAns");
- a.innerHTML=CC.tap?`<p class="sub" style="margin:0">Elegí tu respuesta y decila en voz alta.</p><div class="opts" id="cOpts"></div><div class="fb" id="cFb"></div><div class="btns" style="margin-top:8px"><button class="chip" id="cHint">💡 Pista</button>${dict?`<button class="chip" id="cMode">🎤 Hablar</button>`:""}</div>`
- :`<button class="mic" id="cMic" aria-label="Hablar">🎤</button><div class="fb" id="cFb">Tocá el micrófono y respondé en chino.</div><div class="btns" style="margin-top:8px"><button class="chip" id="cHint">💡 Pista</button><button class="chip" id="cMode">👆 Elegir respuesta</button></div>`;
- $("cHint").onclick=showHint;if($("cMode"))$("cMode").onclick=()=>{CC.tap=!CC.tap;S.callTap=CC.tap;save();paintAns()};
- if(CC.tap)paintOpts();else $("cMic").onclick=micTurn}
-function showHint(){const t=curT(),a=t[4][0],V=CC.V;CC.hint=1;$("cFb").innerHTML=`💡 ${esc(t[6])}<div class="model">Podés decir: <span class="hz" style="font-size:20px">${tz(fillV(a[0],V))}</span> <span class="b-py">${esc(fillV(a[1],V))}</span> <button class="chip" id="cHear">🔊</button></div>`;$("cHear").onclick=()=>say(fillV(a[0],V))}
-function pickAns(){const t=curT(),m=S.mem||{};let an=t[4].map((a,k)=>({a,k}));
- an.sort((x,y)=>{const hx=x.a[4]&&Object.keys(x.a[4]).every(q=>m[q]===x.a[4][q])?0:1,hy=y.a[4]&&Object.keys(y.a[4]).every(q=>m[q]===y.a[4][q])?0:1;return hx-hy});
- return an.slice(0,2)}
-function paintOpts(){const t=curT(),V=CC.V,list=shuf([...pickAns().map(x=>({ok:1,k:x.k,a:x.a})),...t[5].slice(0,2).map(a=>({ok:0,a}))]);
- $("cOpts").innerHTML=list.map((o,j)=>`<button class="opt" data-j="${j}"><span class="hz">${esc(fillV(o.a[0],V))}</span><span class="py">${esc(fillV(o.a[1],V))}</span></button>`).join("");
- const bs=[...$("cOpts").querySelectorAll(".opt")];
- bs.forEach(b=>b.onclick=()=>{const o=list[+b.dataset.j];if(o.ok){bs.forEach(x=>x.disabled=true);b.classList.add("ok");say(fillV(o.a[0],V));accept(o.k,fillV(o.a[0],V),fillV(o.a[1],V),8)}
-  else{b.classList.add("no");b.disabled=true;CC.miss++;$("cFb").innerHTML=`${esc(fillV(o.a[2],V))}. ${esc(t[6])}`}})}
+ $("csName").textContent=CAST[t[0]].hz;
+ const ln=$("cLine");ln.classList.remove("in");void ln.offsetWidth;
+ ln.innerHTML=`<div class="b-hz hz">${tz(fillV(t[1],V))}</div><div class="b-py">${esc(fillV(t[2],V))}</div>`;ln.classList.add("in");
+ $("cHintBox").hidden=true;$("cMe").hidden=true;$("cFb").textContent="";$("cMic").disabled=false;
+ setTimeout(()=>speakTurn(false),300)}
+function showHint(){if(!CC)return;const a=curT()[4][0],V=CC.V,hz=fillV(a[0],V);CC.hint=1;const b=$("cHintBox");
+ b.innerHTML=`<span class="hz">${tz(hz)}</span><span class="b-py">${esc(fillV(a[1],V))}</span>`;b.hidden=false;b.onclick=e=>{if(!e.target.closest(".w"))say(hz)};say(hz)}
 function micTurn(){const btn=$("cMic"),fb=$("cFb");if(listening){dict.stop().catch(()=>{});return}
  try{speechSynthesis.cancel()}catch(e){}let heard="";listening=true;btn.classList.add("on");fb.textContent="Te escucho…";
- const off=()=>{listening=false;btn&&btn.classList.remove("on")};
+ const off=()=>{listening=false;btn.classList.remove("on")};
  H.p=({text})=>{fb.textContent=text};H.f=({text})=>{heard+=text};
- H.s=({state})=>{if(state!=="idle"||!CC)return;off();const t=curT();if(!heard.trim()){fb.textContent="No escuché nada. Probá de nuevo, más cerca del micrófono.";return}
+ H.s=({state})=>{if(state!=="idle"||!CC)return;off();const t=curT();if(!heard.trim()){fb.textContent="No te escuché. Probá de nuevo, más cerca del micrófono.";return}
   const k=judge(heard,t,CC.V);
-  if(k>=0){const a=t[4][k];accept(k,heard,"",CC.miss||CC.hint?5:10)}
-  else{CC.miss++;fb.innerHTML=`Entendí: “${esc(heard)}”. Probá otra vez.`;if(CC.miss>=2){CC.tap=true;paintAns();$("cFb").innerHTML=`Entendí: “${esc(heard)}”. Elegí la respuesta y decila en voz alta.`}else showHint()}};
- dict.start().catch(e=>{off();fb.textContent=e&&e.code==="not_granted"?"Sin permiso de micrófono: elegí la respuesta.":"No pude usar el micrófono ahora.";CC.tap=true;setTimeout(paintAns,1200)})}
-function accept(k,hz,py,pts){const t=curT(),a=t[4][k];if(a[4]){S.mem=Object.assign(S.mem||{},a[4]);CC.V=cvars()}
- CC.pts+=CC.miss||CC.hint?Math.min(pts,5):pts;addXp(CC.miss||CC.hint?5:pts);bubble2(null,hz,py,"",true);
- $("cAns").innerHTML=`<div class="fb" style="color:var(--ok)">✓ ${CC.miss||CC.hint?"¡Bien!":"¡Perfecto!"}</div>`;
- setTimeout(()=>{if(!CC)return;CC.i++;if(CC.i<CC.c.t.length)playTurn();else finishCall()},1100)}
+  if(k>=0)accept(k,heard,CC.miss||CC.hint?5:10);
+  else{CC.miss++;if(CC.miss>=3){fb.textContent="Seguimos, la próxima sale.";accept(-1,heard,0)}else{fb.textContent=`Entendí: “${heard}”. Probá otra vez.`;if(CC.miss>=2)showHint()}}};
+ dict.start().catch(e=>{off();fb.textContent=e&&e.code==="not_granted"?"Activá el permiso del micrófono para este sitio y volvé a llamar.":"No pude usar el micrófono ahora. Probá otra vez."})}
+function accept(k,heard,pts){const t=curT();if(k>=0&&t[4][k][4]){S.mem=Object.assign(S.mem||{},t[4][k][4]);CC.V=cvars()}
+ CC.pts+=pts;if(pts)addXp(pts);$("cMic").disabled=true;$("cHintBox").hidden=true;
+ const me=$("cMe");me.textContent=heard;me.className="cs-me hz"+(k>=0?"":" miss");me.hidden=false;if(k>=0)$("cFb").textContent=CC.miss||CC.hint?"¡Bien!":"¡Perfecto!";
+ setTimeout(()=>{if(!CC)return;CC.i++;if(CC.i<CC.c.t.length)playTurn();else finishCall()},1500)}
 function finishCall(){const c=CC.c,max=c.t.length*10,pct=Math.round(CC.pts/max*100),s=Math.floor((Date.now()-CC.t0)/1000);
  S.calls=S.calls||{};const isNew=S.calls[c.id]===undefined;S.calls[c.id]=Math.max(S.calls[c.id]||0,pct);S.goalLessons++;addXp(30);
  const m=S.mem||{},f=FOOD[m.food];
  const memo=[m.age?`tenés ${m.age} años`:"",f?`te gusta comer ${f[2]}`:"",m.robot===1?"tenés un robot":m.robot===0?"querés hacer un robot":""].filter(Boolean);
- clearInterval(CC.timer);CC=null;try{speechSynthesis.cancel()}catch(e){}
+ clearInterval(CC.timer);CC=null;try{speechSynthesis.cancel()}catch(e){}$("callBox").className="";
  $("callBox").innerHTML=`<div class="card flash" style="text-align:center"><div class="avs" style="justify-content:center">${c.who.slice(0,3).map(w=>avHtml(w,"xl")).join("")}</div><h1 style="margin-top:16px">Llamada terminada</h1><p class="sub">${Math.floor(s/60)} min ${s%60} s</p><div class="score">${pct}%</div><p>+30 puntos extra por la llamada.${isNew?" ¡Primera vez!":""}</p>${memo.length?`<p class="mem">Se acuerdan de que ${memo.join(", ")}.</p>`:""}<div class="btns"><button class="btn alt" id="cAgain">Volver a llamar</button><button class="btn" id="cDone">Listo</button></div></div>`;
  $("cAgain").onclick=()=>ringCall(c);$("cDone").onclick=()=>show("calls")}
-function endCalls(box){if(!box||curLang!=="zh")return;const cs=CALLS.filter(c=>c.after===curLesson.id);
+function endCalls(box){if(!box||curLang!=="zh"||!dict)return;const cs=CALLS.filter(c=>c.after===curLesson.id);
  if(cs.length&&$("n"))$("n").className="btn alt";cs.reverse().forEach(c=>{const b=document.createElement("button");b.className=c.review?"btn alt":"btn";b.innerHTML=`📞 ${c.review?"Repaso: ":""}<span class="hz">${c.who.map(w=>CAST[w].hz).join(" + ")}</span> te llama`;b.onclick=()=>ringCall(c);box.prepend(b)})}
 
 // ---------- VERSIÓN INDEPENDIENTE (GitHub Pages) ----------
